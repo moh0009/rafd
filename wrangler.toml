@@ -1,0 +1,27 @@
+name = "bot-manager"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+
+[vars]
+# Override in .dev.vars to point at scripts/mock-telegram.ts during local development.
+TELEGRAM_API_BASE = "https://api.telegram.org"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bot-manager"
+# Replace with the id printed by `wrangler d1 create bot-manager`.
+database_id = "f860a31c-5d90-4fd9-ab8b-637811891f1a"
+migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "GROUP_HUB"
+class_name = "GroupHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GroupHub"]
+
+# Secrets (wrangler secret put): TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET

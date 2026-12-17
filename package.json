@@ -1,0 +1,31 @@
+{
+  "name": "bot-manager",
+  "description": "RAFD: Telegram-to-web support desk on Cloudflare Workers, D1 and Durable Objects",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "wrangler types && tsc --noEmit",
+    "test": "vitest run",
+    "migrate:local": "wrangler d1 migrations apply DB --local",
+    "migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "create-superadmin": "node scripts/create-superadmin.ts",
+    "set-webhook": "node scripts/set-webhook.ts",
+    "bench-pbkdf2": "node scripts/bench-pbkdf2.ts",
+    "mock-telegram": "node scripts/mock-telegram.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.12.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.174.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261210.1": true
+  }
+}
